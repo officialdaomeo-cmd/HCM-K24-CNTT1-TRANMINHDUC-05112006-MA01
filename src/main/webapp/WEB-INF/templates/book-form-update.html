@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Book</title>
+    <style>
+        .error { color: red; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+<form th:action="@{/books/saveUpdate}" th:object="${bookss}" method="post">
+
+    <div>         <input type="hidden" th:field="*{id}" >   </div>
+    <div>
+        <label>Title</label>
+        <input type="text" th:field="*{title}" placeholder="Nhap title">
+        <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Author</label>
+        <input type="text" th:field="*{author}" placeholder="Nhap author">
+        <div class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Quantity</label>
+        <input type="number" th:field="*{quantity}" placeholder="Nhap quantity">
+        <div class="error" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Image:</label>
+        <input type="text" th:field="*{coverImage}" placeholder="Nhap ten bia">
+        <div class="error" th:if="${#fields.hasErrors('coverImage')}" th:errors="*{coverImage}"></div>
+    </div>
+
+    <br>
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
